@@ -3,7 +3,7 @@
 // This file contains public web configuration, NOT private server credentials.
 
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
+  apiKey: "AIzaSyAYBRbR3fGmKrEccDH_mpPlmWc7MVWFHxo",
   authDomain: "bluomtechwebsite.firebaseapp.com",
   projectId: "bluomtechwebsite",
   storageBucket: "bluomtechwebsite.firebasestorage.app",
