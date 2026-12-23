@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="description" content="BLUOM Calendar - Your time, beautifully organised.">
+  <title>Calendar — BLUOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <span>BLUOM</span>
+      <span class="brand-sub">CALENDAR</span>
+    </div>
+
+    <button class="create-button" id="createEvent">
+      <span>＋</span> Create event
+    </button>
+
+    <div class="sidebar-heading">CALENDAR</div>
+
+    <div class="mini-calendar">
+      <div class="mini-header">
+        <button id="miniPrev">‹</button>
+        <strong id="miniMonth"></strong>
+        <button id="miniNext">›</button>
+      </div>
+      <div class="mini-grid" id="miniGrid"></div>
+    </div>
+
+    <div class="sidebar-heading">MY CALENDARS</div>
+    <div class="calendar-filter">
+      <label><input type="checkbox" checked data-filter="blue"> <span class="dot blue"></span> Personal</label>
+      <label><input type="checkbox" checked data-filter="purple"> <span class="dot purple"></span> Work</label>
+      <label><input type="checkbox" checked data-filter="green"> <span class="dot green"></span> Family</label>
+      <label><input type="checkbox" checked data-filter="orange"> <span class="dot orange"></span> Other</label>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button id="settingsButton">⚙ Settings</button>
+      <button id="accountButton">♙ BLUOM Account</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="mobile-menu" id="menuButton">☰</button>
+        <button class="today-button" id="todayButton">Today</button>
+        <button class="nav-arrow" id="prevButton">‹</button>
+        <button class="nav-arrow" id="nextButton">›</button>
+        <h1 id="currentHeading">December 2026</h1>
+      </div>
+
+      <div class="top-right">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" placeholder="Search events...">
+        </div>
+
+        <select id="viewSelect">
+          <option value="month">Month</option>
+          <option value="week">Week</option>
+          <option value="day">Day</option>
+          <option value="agenda">Agenda</option>
+        </select>
+
+        <button class="profile-button" id="profileButton">B</button>
+      </div>
+    </header>
+
+    <section class="calendar-area">
+      <div id="calendar" class="calendar-grid"></div>
+    </section>
+  </main>
+</div>
+
+<!-- EVENT MODAL -->
+<div class="modal-overlay" id="eventModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">New event</h2>
+      <button class="close-button" id="closeModal">×</button>
+    </div>
+
+    <form id="eventForm">
+      <input type="hidden" id="eventId">
+
+      <input id="eventTitle" placeholder="Add a title" required maxlength="120">
+
+      <div class="form-row">
+        <label>Start date<input type="date" id="eventDate" required></label>
+        <label>Start time<input type="time" id="eventTime" value="09:00"></label>
+      </div>
+
+      <div class="form-row">
+        <label>End date<input type="date" id="eventEndDate" required></label>
+        <label>End time<input type="time" id="eventEndTime" value="10:00"></label>
+      </div>
+
+      <label class="full-label">Calendar
+        <select id="eventCalendar">
+          <option value="blue">Personal</option>
+          <option value="purple">Work</option>
+          <option value="green">Family</option>
+          <option value="orange">Other</option>
+        </select>
+      </label>
+
+      <label class="full-label">Location
+        <input id="eventLocation" placeholder="Add location">
+      </label>
+
+      <label class="full-label">Description
+        <textarea id="eventDescription" placeholder="Add a description..."></textarea>
+      </label>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="eventAllDay"> All day
+      </label>
+
+      <label class="full-label">Repeat
+        <select id="eventRepeat">
+          <option value="none">Does not repeat</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="delete-button" id="deleteEvent" hidden>Delete</button>
+        <button type="button" class="cancel-button" id="cancelModal">Cancel</button>
+        <button type="submit" class="save-button">Save event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button class="close-button" data-close="settingsModal">×</button>
+    </div>
+
+    <h3>Appearance</h3>
+    <label class="full-label">Theme
+      <select id="themeSelect">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="system">System</option>
+      </select>
+    </label>
+
+    <h3>Calendar preferences</h3>
+    <label class="full-label">First day of week
+      <select id="weekStart">
+        <option value="1">Monday</option>
+        <option value="0">Sunday</option>
+        <option value="6">Saturday</option>
+      </select>
+    </label>
+
+    <label class="full-label">Timezone
+      <select id="timezone">
+        <option value="Australia/Brisbane">Brisbane</option>
+        <option value="Australia/Sydney">Sydney</option>
+        <option value="Australia/Adelaide">Adelaide</option>
+        <option value="Australia/Perth">Perth</option>
+        <option value="Pacific/Auckland">Auckland</option>
+        <option value="Europe/London">London</option>
+        <option value="America/New_York">New York</option>
+        <option value="UTC">UTC</option>
+      </select>
+    </label>
+
+    <button class="save-button" id="saveSettings">Save settings</button>
+  </div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal-overlay" id="accountModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>BLUOM Account</h2>
+      <button class="close-button" data-close="accountModal">×</button>
+    </div>
+
+    <div id="accountStatus">
+      <p>Sign in to access your BLUOM Calendar account.</p>
+    </div>
+
+    <div id="authForms">
+      <div class="auth-tabs">
+        <button id="loginTab" class="active">Sign in</button>
+        <button id="signupTab">Create account</button>
+      </div>
+
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email address" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button class="save-button">Sign in</button>
+      </form>
+
+      <form id="signupForm" hidden>
+        <input id="firstName" placeholder="First name" required>
+        <input id="lastName" placeholder="Last name" required>
+        <input id="displayName" placeholder="Display name" required>
+        <input type="email" id="signupEmail" placeholder="Email address" required>
+        <input type="password" id="signupPassword" placeholder="Password (at least 8 characters)" minlength="8" required>
+        <input type="date" id="birthday" aria-label="Date of birth" required>
+        <button class="save-button">Create BLUOM account</button>
+      </form>
+    </div>
+
+    <button class="account-settings-link" id="externalAccountSettings">
+      Manage BLUOM account settings ↗
+    </button>
+
+    <button class="cancel-button" id="logoutButton" hidden>Sign out</button>
+    <p class="auth-message" id="authMessage"></p>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
